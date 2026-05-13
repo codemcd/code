@@ -1,0 +1,247 @@
+/*package com.example.storedata;
+
+
+import android.content.Context;
+import android.os.Bundle;
+import android.os.Environment;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.RadioButton;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+
+public class MainActivity extends AppCompatActivity {
+
+    private EditText dataInput, fileNameInput;
+    private RadioButton internalStorageRadio, externalStorageRadio;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity);
+
+        dataInput = findViewById(R.id.dataInput);
+        fileNameInput = findViewById(R.id.fileNameInput);
+        internalStorageRadio = findViewById(R.id.internalStorageRadio);
+        externalStorageRadio = findViewById(R.id.externalStorageRadio);
+    }
+
+    public void saveData(View view) {
+
+        String data = dataInput.getText().toString();
+        String fileName = fileNameInput.getText().toString();
+
+        if (data.isEmpty() || fileName.isEmpty()) {
+            Toast.makeText(this, "Enter data and filename", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        try {
+            if (internalStorageRadio.isChecked()) {
+                saveInternalStorage(fileName, data);
+            } else if (externalStorageRadio.isChecked()) {
+                saveExternalStorage(fileName, data);
+            }
+        } catch (Exception e) {
+            Toast.makeText(this, e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    public void loadData(View view) {
+
+        String fileName = fileNameInput.getText().toString();
+
+        if (fileName.isEmpty()) {
+            Toast.makeText(this, "Enter filename", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        try {
+            String data;
+
+            if (internalStorageRadio.isChecked()) {
+                data = readInternalStorage(fileName);
+            } else {
+                data = readExternalStorage(fileName);
+            }
+
+            dataInput.setText(data);
+
+        } catch (Exception e) {
+            Toast.makeText(this, e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void saveInternalStorage(String fileName, String data) {
+
+        try (FileOutputStream fos = openFileOutput(fileName, Context.MODE_PRIVATE)) {
+
+            fos.write(data.getBytes());
+            fos.close();
+            Toast.makeText(this,
+                    "Saved to Internal Storage",
+                    Toast.LENGTH_SHORT).show();
+
+        } catch (Exception e) {
+            Toast.makeText(this,
+                    e.getMessage(),
+                    Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void saveExternalStorage(String fileName, String data) {
+
+        if (isExternalStorageWritable()) {
+
+            File file = new File(getExternalFilesDir(null), fileName);
+
+            try (FileOutputStream fos = new FileOutputStream(file)) {
+
+                fos.write(data.getBytes());
+                fos.close();
+                Toast.makeText(this,
+                        "Saved to External Storage",
+                        Toast.LENGTH_SHORT).show();
+
+            } catch (Exception e) {
+                Toast.makeText(this,
+                        e.getMessage(),
+                        Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+
+    private String readInternalStorage(String fileName) throws Exception {
+
+        FileInputStream fis = openFileInput(fileName);
+
+        InputStreamReader isr = new InputStreamReader(fis,StandardCharsets.UTF_8);
+
+        BufferedReader br = new BufferedReader(isr);
+
+        StringBuilder sb = new StringBuilder();
+        String line;
+
+        while ((line = br.readLine()) != null) {
+            sb.append(line).append("\n");
+        }
+
+        return sb.toString();
+    }
+
+    private String readExternalStorage(String fileName) throws Exception {
+
+        File file = new File(getExternalFilesDir(null), fileName);
+
+        FileInputStream fis = new FileInputStream(file);
+
+        InputStreamReader isr =
+                new InputStreamReader(fis, StandardCharsets.UTF_8);
+
+        BufferedReader br = new BufferedReader(isr);
+
+        StringBuilder sb = new StringBuilder();
+        String line;
+
+        while ((line = br.readLine()) != null) {
+            sb.append(line).append("\n");
+        }
+
+        return sb.toString();
+    }
+
+    private boolean isExternalStorageWritable() {
+
+        String state = Environment.getExternalStorageState();
+
+        return Environment.MEDIA_MOUNTED.equals(state);
+    }
+
+}
+-------------------------
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_marginVertical="150dp"
+    android:background="#F0F4F8">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Data Storage App"
+        android:textSize="24sp"
+        android:textColor="#2C3E50"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="20dp"/>
+
+    <EditText
+        android:id="@+id/fileNameInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Filename"
+        android:padding="12dp"
+        android:layout_marginBottom="10dp"/>
+
+    <EditText
+        android:id="@+id/dataInput"
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:hint="Enter Data"
+        android:gravity="top"
+        android:padding="12dp"
+        android:layout_marginBottom="10dp"/>
+
+    <RadioGroup
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginBottom="10dp">
+
+        <RadioButton
+            android:id="@+id/internalStorageRadio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Internal Storage"
+            android:layout_marginEnd="20dp"/>
+
+        <RadioButton
+            android:id="@+id/externalStorageRadio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="External Storage"/>
+    </RadioGroup>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Save"
+            android:onClick="saveData"/>
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Load"
+            android:onClick="loadData"
+            android:layout_marginStart="10dp"/>
+    </LinearLayout>
+
+</LinearLayout>*/

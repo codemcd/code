@@ -1,0 +1,174 @@
+/*
+package com.example.myregistrationapp;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+import java.util.ArrayList;
+public class MainActivity extends AppCompatActivity {
+    // 1. Declare variables for UI components
+    EditText etName;
+    Spinner spinnerBranch;
+    RadioGroup radioGroupGender;
+    CheckBox cbCricket, cbFootball, cbTennis;
+    Button btnSubmit;
+    TextView tvSummary;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+// 2. Initialize Views (Connect Java variables to XML IDs)
+        etName = findViewById(R.id.etName);
+        spinnerBranch = findViewById(R.id.spinnerBranch);
+        radioGroupGender = findViewById(R.id.radioGroupGender);
+        cbCricket = findViewById(R.id.cbCricket);
+        cbFootball = findViewById(R.id.cbFootball);
+        cbTennis = findViewById(R.id.cbTennis);
+        btnSubmit = findViewById(R.id.btnSubmit);
+
+        tvSummary = findViewById(R.id.tvSummary);
+// 3. Setup the Spinner with Branch Data
+        String[] branches = {"CSE", "E&TC", "IT", "AI_DS", "EC"};
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_dropdown_item, branches);
+        spinnerBranch.setAdapter(adapter);
+// 4. Handle Button Click
+        btnSubmit.setOnClickListener(view -> {
+            String name = etName.getText().toString();
+// Get Branch
+            String branch = spinnerBranch.getSelectedItem().toString();
+            String gender = "";
+            int selectedId = radioGroupGender.getCheckedRadioButtonId();
+            if (selectedId != -1) {
+                RadioButton selectedRb = findViewById(selectedId);
+                gender = selectedRb.getText().toString();
+            } else {
+                Toast.makeText(this, "Please select a gender", Toast.LENGTH_SHORT).show();
+                return; // Stop if no gender selected
+            }
+// Get Sports (Checkboxes)
+            String sports = "";
+            if (cbCricket.isChecked()) sports += "Cricket,";
+            if (cbFootball.isChecked()) sports += "football,";
+            if (cbTennis.isChecked()) sports += "Cricket,";
+
+            if (sports.isEmpty()) sports = "None";
+// Display Summary
+            String result = "REGISTRATION SUMMARY:\n" +
+                    "---------------------\n" +
+                    "Name: " + name + "\n" +
+                    "Branch: " + branch + "\n" +
+                    "Gender: " + gender + "\n" +
+                    "Sports: " + sports;
+            tvSummary.setText(result);
+        });
+    }
+}
+-------
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFffff"
+    android:padding="16dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="29dp"
+            android:layout_marginBottom="20dp"
+            android:background="@color/white"
+            android:gravity="center"
+            android:text="Student Registration"
+            android:textColor="#0000ff"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+        <EditText
+            android:id="@+id/etName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter your name"
+            android:inputType="textPersonName"
+            android:minHeight="48dp"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Select Branch:"
+            android:textSize="16sp"
+            android:layout_marginTop="10dp"/>
+        <Spinner
+            android:id="@+id/spinnerBranch"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="10dp"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Select Gender:"
+            android:textSize="16sp"
+            android:layout_marginTop="10dp"/>
+        <RadioGroup
+            android:id="@+id/radioGroupGender"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton
+                android:id="@+id/rbMale"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Male"/>
+            <RadioButton
+                android:id="@+id/rbFemale"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Female"/>
+        </RadioGroup>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Interested Sports:"
+            android:textSize="16sp"
+            android:layout_marginTop="10dp"/>
+        <CheckBox
+            android:id="@+id/cbCricket"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cricket"/>
+        <CheckBox
+            android:id="@+id/cbFootball"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Football"/>
+        <CheckBox
+            android:id="@+id/cbTennis"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tennis"/>
+        <Button
+            android:id="@+id/btnSubmit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Submit"
+            android:layout_marginTop="20dp"/>
+        <TextView
+            android:id="@+id/tvSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:layout_marginTop="20dp"
+            android:textColor="#000000"
+            android:background="#FFFFFF"
+            android:padding="10dp"/>
+    </LinearLayout>
+</ScrollView>
+*/

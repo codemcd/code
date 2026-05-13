@@ -1,0 +1,228 @@
+/*
+package com.example.assignment5;
+
+
+import android.os.Bundle;
+import android.view.ContextMenu;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.EditText;
+import android.widget.ListView;
+import android.widget.Toast;
+import android.widget.PopupMenu;
+
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    ListView listView;
+    String[] items = {"Item 1", "Item 2", "Item 3"};
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        listView = findViewById(R.id.listView);
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_list_item_1,
+                items
+        );
+
+        listView.setAdapter(adapter);
+
+        // Register context menu
+        registerForContextMenu(listView);
+
+        findViewById(R.id.btnSimpleDialog).setOnClickListener(v -> showSimpleDialog());
+        findViewById(R.id.btnCustomDialog).setOnClickListener(v -> showCustomDialog());
+        findViewById(R.id.btnPopupMenu).setOnClickListener(v -> {
+            PopupMenu popup = new PopupMenu(MainActivity.this, v);
+            popup.getMenuInflater().inflate(R.menu.popup_menu, popup.getMenu());
+
+            popup.setOnMenuItemClickListener(item -> {
+                if (item.getItemId() == R.id.popup_edit) {
+                    Toast.makeText(this, "Edit clicked", Toast.LENGTH_SHORT).show();
+                } else if (item.getItemId() == R.id.popup_delete) {
+                    Toast.makeText(this, "Delete clicked", Toast.LENGTH_SHORT).show();
+                } else if (item.getItemId() == R.id.popup_share) {
+                    Toast.makeText(this, "Share clicked", Toast.LENGTH_SHORT).show();
+                }
+                return true;
+            });
+
+            popup.show();
+        });
+    }
+
+    // Simple Dialog
+    private void showSimpleDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("Simple Dialog")
+                .setMessage("Hello this is simple dialog")
+                .setPositiveButton("OK", (d, w) ->
+                        Toast.makeText(this, "OK Clicked", Toast.LENGTH_SHORT).show())
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    // Custom Dialog
+    private void showCustomDialog() {
+        View view = getLayoutInflater().inflate(R.layout.dialog_custom, null);
+
+        EditText name = view.findViewById(R.id.editName);
+        EditText email = view.findViewById(R.id.editEmail);
+
+        new AlertDialog.Builder(this)
+                .setTitle("Custom Dialog")
+                .setView(view)
+                .setPositiveButton("Submit", (d, w) -> {
+                    String n = name.getText().toString();
+                    Toast.makeText(this, "Name: " + n, Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    // Options Menu
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.main_menu, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.settings) {
+            Toast.makeText(this, "Settings clicked", Toast.LENGTH_SHORT).show();
+        } else if (item.getItemId() == R.id.about) {
+            Toast.makeText(this, "About clicked", Toast.LENGTH_SHORT).show();
+        }
+        return true;
+    }
+
+    // Context Menu
+    @Override
+    public void onCreateContextMenu(ContextMenu menu, View v,
+                                    ContextMenu.ContextMenuInfo menuInfo) {
+        super.onCreateContextMenu(menu, v, menuInfo);
+        getMenuInflater().inflate(R.menu.context_menu, menu);
+    }
+
+    @Override
+    public boolean onContextItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.edit) {
+            Toast.makeText(this, "Edit clicked", Toast.LENGTH_SHORT).show();
+        } else if (item.getItemId() == R.id.delete) {
+            Toast.makeText(this, "Delete clicked", Toast.LENGTH_SHORT).show();
+        }
+        return true;
+    }
+}
+-----------------
+activity_main
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <Button
+        android:id="@+id/btnSimpleDialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Simple Dialog"/>
+
+    <Button
+        android:id="@+id/btnCustomDialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Custom Dialog"/>
+    <Button
+        android:id="@+id/btnPopupMenu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Show Popup Menu"/>
+
+    <ListView
+        android:id="@+id/listView"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:layout_marginTop="20dp"/>
+
+</LinearLayout>
+--------------
+dialog_custom
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <EditText
+        android:id="@+id/editName"
+        android:hint="Enter Name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <EditText
+        android:id="@+id/editEmail"
+        android:hint="Enter Email"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</LinearLayout>
+--------------------------
+menu/context_menu
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/edit"
+        android:title="Edit"/>
+
+    <item
+        android:id="@+id/delete"
+        android:title="Delete"/>
+
+</menu>
+------------------
+menu/main_menu
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/settings"
+        android:title="Settings"/>
+
+    <item
+        android:id="@+id/about"
+        android:title="About"/>
+
+</menu>
+------------------
+popup_menu
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/popup_edit"
+        android:title="Edit"/>
+
+    <item
+        android:id="@+id/popup_delete"
+        android:title="Delete"/>
+
+    <item
+        android:id="@+id/popup_share"
+        android:title="Share"/>
+
+</menu>*/
